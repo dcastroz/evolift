@@ -35,5 +35,5 @@ urlpatterns = [
     path('admin/users', rota(v.ContasAdmin, 'get')),
     path('admin/users/<int:pk>', rota(v.ContaDetalhe, 'get', 'patch')),
     path('schema/', SpectacularAPIView.as_view(permission_classes=[AllowAny]), name='schema'),
-    path('docs/', SpectacularSwaggerView.as_view(url_name='schema', permission_classes=[AllowAny]), name='swagger'),
+    path('docs/', SpectacularSwaggerView.as_view(url_name='schema', template_name='api/swagger.html', permission_classes=[AllowAny]), name='swagger'),
 ]

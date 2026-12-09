@@ -1,32 +1,42 @@
 # Relatório de segurança — Evolift
 
-**Situação:** execução e interpretação de SAST/DAST pendentes.
+## Escopo e metodologia
 
-## Escopo
+Código Python e dependências do Evolift; instância local do grupo. Bandit e pip-audit para análise estática e de dependências; OWASP ZAP Baseline para análise passiva e exploração das páginas públicas. Serviços externos não fazem parte do alvo. O baseline não equivale a uma análise autenticada ou a um teste de invasão completo.
 
-Código Django e dependências do Evolift; instância de teste pertencente ao grupo. Dados fictícios. Serviços externos ficam fora do escopo de DAST.
+## Evidências iniciais — 09/12/2026
 
-| Informação | SAST | DAST |
+| Ferramenta | Resultado | Evidência |
 |---|---|---|
-| Ferramenta e versão | Bandit / pip-audit — a confirmar | OWASP ZAP — a confirmar |
-| Data e duração | Pendente | Pendente |
-| Commit / URL | Pendente | Pendente |
-| Configuração | Pendente | Pendente |
-| Relatório bruto | Pendente | Pendente |
+| Bandit 1.9.4 | 2.156 linhas; zero alertas nas três gravidades; zero testes ignorados | `sast/bandit-20261209-163437.json` |
+| pip-audit 2.10.1 | 25 dependências; zero vulnerabilidades conhecidas na consulta | `sast/pip-audit-20261209-163437.json` |
+| ZAP 2.17.1 — tentativa inicial | 100% das respostas 4xx; análise sem cobertura adequada | Relatório bruto da primeira execução |
+| ZAP 2.17.1 — segunda execução | 11 endpoints; 76% 2xx, 7% 3xx, 15% 4xx | Relatório gerado às 19:47:50 (horário informado pelo scanner) |
 
-## Achados e tratamento
+O primeiro DAST atingiu páginas de erro do Django (HTTP 400) devido à configuração do host local. A autorização temporária de `host.docker.internal` permitiu a segunda execução. O alerta de ausência de tokens CSRF deixou de aparecer. A segunda execução é a referência anterior às alterações de código.
 
-| ID | Severidade | Evidência | Probabilidade / impacto | Correção ou justificativa | Verificação |
-|---|---|---|---|---|---|
-| — | — | A preencher após análise | — | — | — |
+## Achados da segunda execução e tratamento
 
-## Comparação das execuções
+| ID ZAP | Risco | Achado | Tratamento implementado ou proposto |
+|---|---|---|---|
+| 10038 | Médio | CSP ausente | Middleware com política restritiva; nonce e CDN limitado para Swagger. |
+| 10010 | Baixo | Cookie `csrftoken` sem HttpOnly | Ativação de HttpOnly. Clientes REST obtêm o token pelo endpoint `/api/v1/csrf`; Swagger usa token do template. |
+| 90004 | Baixo | COEP/CORP ausentes | CORP same-origin e COEP require-corp, exceto COEP na documentação Swagger por compatibilidade com CDN. |
+| 10063 | Baixo | Permissions-Policy ausente | Restrições de câmera, microfone e geolocalização. |
+| 10036 | Baixo | Versão do WSGIServer/CPython exposta | Cabeçalho do servidor de desenvolvimento; verificar novamente no ambiente de produção Gunicorn/Render. |
+| 10021 | Baixo | nosniff ausente em CSS, SVG e JS | Cabeçalho no middleware; uso de --nostatic e rota de estáticos apenas no ambiente DEBUG para o novo scan; WhiteNoise em produção. |
+| 10031 | Informativo | Atributos de formulário controláveis pelo usuário | Não é XSS confirmado; teste de escape de HTML e não reexibição da senha. |
+| 10111, 10112, 10049 | Informativo | Autenticação, sessão e cache | Registro informativo. Respostas dinâmicas passam a ter no-store/private; recursos estáticos não contêm dados pessoais. |
 
-| Severidade | Antes | Depois |
-|---|---:|---:|
-| Alta | Pendente | Pendente |
-| Média | Pendente | Pendente |
-| Baixa | Pendente | Pendente |
-| Informativa | Pendente | Pendente |
+## Comparação
 
-Riscos aceitos, falsos positivos e limitações deverão ser descritos a partir dos resultados reais. A existência de testes automatizados não substitui os scanners exigidos pelo professor.
+| Gravidade | Segunda execução (antes das correções) | Depois das correções |
+|---|---:|---|
+| Alta | 0 | Pendente de reexecução |
+| Média | 1 | Pendente de reexecução |
+| Baixa | 6 | Pendente de reexecução |
+| Informativa | 5 | Pendente de reexecução |
+
+## Limitações e próximos passos
+
+Reexecutar testes automatizados, Bandit, pip-audit e ZAP após o commit das alterações; anexar os relatórios originais e os novos. Verificar manualmente login, logout, Swagger, administração e telas autenticadas em navegador. Confirmar HTTPS, cookies Secure e cabeçalhos no ambiente de produção. A análise passiva não confirma ausência de vulnerabilidades e a cobertura autenticada permanece pendente.
