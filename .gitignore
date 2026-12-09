@@ -39,3 +39,31 @@ Thumbs.db
 # Arquivos temporários
 *.tmp
 *.temp
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Configuracoes sensiveis
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Banco de dados local
+db.sqlite3
+db.sqlite3-journal
+
+# Arquivos gerados
+staticfiles/
+media/
+*.log
+
+# Testes
+.pytest_cache/
+.coverage
+htmlcov/
