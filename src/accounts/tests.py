@@ -72,3 +72,96 @@ class UsuarioTests(TestCase):
 
         self.assertTrue(administrador.is_staff)
         self.assertTrue(administrador.is_superuser)
+
+
+class AutenticacaoWebTests(TestCase):
+
+    def setUp(self):
+        self.usuario = Usuario.objects.create_user(
+            email="atleta@example.com",
+            nome="Atleta Teste",
+            password="TesteSeguro@123",
+        )
+
+    def test_dashboard_exige_autenticacao(self):
+        resposta = self.client.get(reverse("dashboard"))
+
+        self.assertRedirects(
+            resposta,
+            "/login/?next=/",
+        )
+
+    def test_dashboard_autenticado(self):
+        self.client.force_login(self.usuario)
+
+        resposta = self.client.get(reverse("dashboard"))
+
+        self.assertEqual(resposta.status_code, 200)
+
+        self.assertContains(resposta, "Atleta")
+
+    def test_cadastro_publico(self):
+        resposta = self.client.post(
+            reverse("cadastro"),
+            {
+                "nome": "Novo Atleta",
+                "email": "novo@example.com",
+                "password1": "SenhaForte@987",
+                "password2": "SenhaForte@987",
+                "perfil": "administrador",
+                "is_staff": True,
+            },
+        )
+
+        self.assertRedirects(
+            resposta,
+            reverse("dashboard"),
+        )
+
+        usuario = Usuario.objects.get(
+            email="novo@example.com"
+        )
+
+        self.assertEqual(usuario.perfil, "usuario")
+        self.assertFalse(usuario.is_staff)
+        self.assertFalse(usuario.is_superuser)
+
+    def test_login_web(self):
+        resposta = self.client.post(
+            reverse("login"),
+            {
+                "username": "atleta@example.com",
+                "password": "TesteSeguro@123",
+            },
+        )
+
+        self.assertRedirects(
+            resposta,
+            reverse("dashboard"),
+        )
+
+    def test_logout_post(self):
+        self.client.force_login(self.usuario)
+
+        resposta = self.client.post(
+            reverse("logout")
+        )
+
+        self.assertRedirects(
+            resposta,
+            reverse("login"),
+        )
+
+        self.assertNotIn(
+            "_auth_user_id",
+            self.client.session,
+        )
+
+    def test_logout_get_bloqueado(self):
+        self.client.force_login(self.usuario)
+
+        resposta = self.client.get(
+            reverse("logout")
+        )
+
+        self.assertEqual(resposta.status_code, 405)

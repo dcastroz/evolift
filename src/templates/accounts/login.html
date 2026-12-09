@@ -1,0 +1,46 @@
+ {% extends 'base.html' %} {% block title %}Entrar | Evolift{% endblock %} {% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">EVOLIFT</div>
+
+        <h1>Bem-vindo de volta</h1>
+
+        <p class="muted">
+            Acompanhe seus treinos e supere seus limites.
+        </p>
+
+        <form method="post" class="auth-form">
+
+            {% csrf_token %} {{ form.non_field_errors }} {% for field in form %}
+
+            <div class="form-group">
+
+                {{ field.label_tag }} {{ field }} {{ field.errors }}
+
+            </div>
+
+            {% endfor %} {% if next %}
+            <input type="hidden" name="next" value="{{ next }}"> {% endif %}
+
+            <button type="submit" class="button-primary">
+                Entrar
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Ainda não possui uma conta?
+
+            <a href="{% url 'cadastro' %}">
+                Cadastre-se
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}
