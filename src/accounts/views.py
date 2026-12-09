@@ -6,7 +6,7 @@ from django.contrib.auth.views import LoginView
 from django.db import IntegrityError, transaction
 from django.shortcuts import redirect, render
 
-from workouts.models import SessaoTreino, Treino
+from workouts.models import SessaoTreino, Treino, Serie
 
 from .forms import CadastroForm, LoginForm
 
@@ -69,7 +69,11 @@ def dashboard(request):
         status=SessaoTreino.Status.CONCLUIDA
     )
 
+    series = Serie.objects.filter(sessao_exercicio__sessao_treino__in=sessoes)
     context = {
+        "total_series": series.count(),
+        "volume": sum((serie.volume_kg for serie in series), 0),
+        "sessoes_abertas": request.user.sessoes.filter(status="em_andamento")[:5],
         "total_treinos": treinos.count(),
         "total_sessoes": sessoes.count(),
         "treinos_recentes": treinos[:5],

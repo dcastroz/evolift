@@ -111,3 +111,25 @@ class ExercicioTests(TestCase):
                 usuario__isnull=True,
             ).exists()
         )
+
+
+class ExercicioWebTests(TestCase):
+    def setUp(self):
+        self.usuario = Usuario.objects.create_user(email='pessoal@example.com', nome='Pessoa', password='TesteSeguro@123')
+        self.outro = Usuario.objects.create_user(email='outro@example.com', nome='Outro', password='TesteSeguro@123')
+        self.item = Exercicio.objects.create(usuario=self.outro, origem='pessoal', nome='SegredoABC', grupo_muscular='Peitoral')
+        self.client.force_login(self.usuario)
+
+    def test_crud(self):
+        self.assertRedirects(self.client.post(reverse('exercicio_criar'), {'nome':'Remada','grupo_muscular':'Costas','origem':'geral','usuario':self.outro.pk}), reverse('exercicios'))
+        item = Exercicio.objects.get(usuario=self.usuario)
+        self.assertEqual(item.origem, 'pessoal')
+        self.assertContains(self.client.get(reverse('exercicios'), {'q':'Remada'}), 'Remada')
+        self.assertRedirects(self.client.post(reverse('exercicio_editar',args=[item.pk]), {'nome':'Remada baixa','grupo_muscular':'Costas'}),reverse('exercicios'))
+        self.assertRedirects(self.client.post(reverse('exercicio_excluir',args=[item.pk])),reverse('exercicios'))
+        self.assertFalse(Exercicio.objects.filter(pk=item.pk).exists())
+
+    def test_isolamento(self):
+        self.assertNotContains(self.client.get(reverse('exercicios')), 'SegredoABC')
+        self.assertEqual(self.client.get(reverse('exercicio_editar',args=[self.item.pk])).status_code,404)
+        self.assertEqual(self.client.post(reverse('exercicio_excluir',args=[self.item.pk])).status_code,404)

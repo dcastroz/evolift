@@ -13,6 +13,8 @@ load_dotenv(BASE_DIR.parent / ".env")
 # Segurança e ambiente
 
 SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+if not SECRET_KEY.strip():
+    raise ValueError("DJANGO_SECRET_KEY deve ser preenchida.")
 
 DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
@@ -30,6 +32,11 @@ CSRF_TRUSTED_ORIGINS = [
     if origin.strip()
 ]
 
+
+RENDER_HOST = os.getenv("RENDER_EXTERNAL_HOSTNAME", "")
+if RENDER_HOST:
+    ALLOWED_HOSTS.append(RENDER_HOST)
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_HOST}")
 
 # Aplicações
 
@@ -66,6 +73,9 @@ MIDDLEWARE = [
 ]
 
 
+if not DEBUG:
+    MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+
 ROOT_URLCONF = "config.urls"
 
 
@@ -97,6 +107,14 @@ DATABASES = {
     }
 }
 
+
+if os.getenv("DATABASE_URL"):
+    import dj_database_url
+    DATABASES["default"] = dj_database_url.parse(
+        os.environ["DATABASE_URL"], conn_max_age=60, conn_health_checks=True
+    )
+elif not DEBUG:
+    raise ValueError("DATABASE_URL é obrigatória em produção.")
 
 # Validação de senhas
 
@@ -192,8 +210,24 @@ SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 
 SECURE_SSL_REDIRECT = not DEBUG
+SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0
+SECURE_HSTS_INCLUDE_SUBDOMAINS = not DEBUG
+SECURE_HSTS_PRELOAD = False
+SECURE_REFERRER_POLICY = "same-origin"
+if os.getenv("DJANGO_TRUST_PROXY", "False").lower() == "true":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+if not DEBUG:
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+    }
+
+CSRF_FAILURE_VIEW = "config.views.csrf_failure"
+REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {"auth": "20/minute"}
+
 
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.Usuario"
+REST_FRAMEWORK["EXCEPTION_HANDLER"] = "api.views.erros"

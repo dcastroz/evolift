@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: evolift
+    runtime: python
+    buildCommand: bash scripts/build.sh
+    startCommand: python src/manage.py migrate --noinput && python src/manage.py popular_demo && gunicorn --chdir src config.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: 'False'
+      - key: DJANGO_TRUST_PROXY
+        value: 'True'
+      - key: DATABASE_URL
+        fromDatabase:
+          name: evolift-db
+          property: connectionString
+    healthCheckPath: /health/
+databases:
+  - name: evolift-db
+    databaseName: evolift
+    user: evolift

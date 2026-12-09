@@ -67,3 +67,6 @@ media/
 .pytest_cache/
 .coverage
 htmlcov/
+# Arquivos locais de teste
+cookies.txt
+*.sqlite3-journal

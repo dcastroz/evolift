@@ -1,0 +1,73 @@
+Ambiente de validação: Linux, Python 3.13.5, bibliotecas Python recuperadas do ambiente fornecido no RAR.
+Banco temporário SQLite; integração externa simulada nos testes.
+System check identified no issues (0 silenced).
+No changes detected
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 32 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: drf_spectacular, messages, rest_framework, staticfiles
+  Apply all migrations: accounts, admin, auth, contenttypes, exercises, sessions, workouts
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying exercises.0001_initial... OK
+  Applying sessions.0001_initial... OK
+  Applying workouts.0001_initial...test_cadastro_publico (accounts.tests.AutenticacaoWebTests.test_cadastro_publico) ... ok
+test_dashboard_autenticado (accounts.tests.AutenticacaoWebTests.test_dashboard_autenticado) ... ok
+test_dashboard_exige_autenticacao (accounts.tests.AutenticacaoWebTests.test_dashboard_exige_autenticacao) ... ok
+test_login_web (accounts.tests.AutenticacaoWebTests.test_login_web) ... ok
+test_logout_get_bloqueado (accounts.tests.AutenticacaoWebTests.test_logout_get_bloqueado) ... ok
+test_logout_post (accounts.tests.AutenticacaoWebTests.test_logout_post) ... ok
+test_autenticacao_por_email (accounts.tests.UsuarioTests.test_autenticacao_por_email) ... ok
+test_criacao_administrador (accounts.tests.UsuarioTests.test_criacao_administrador) ... ok
+test_criacao_usuario_comum (accounts.tests.UsuarioTests.test_criacao_usuario_comum) ... ok
+test_senha_armazenada_com_hash (accounts.tests.UsuarioTests.test_senha_armazenada_com_hash) ... ok
+test_usuario_comum_sem_acesso_admin (accounts.tests.UsuarioTests.test_usuario_comum_sem_acesso_admin) ... ok
+test_usuario_inativo_nao_autentica (accounts.tests.UsuarioTests.test_usuario_inativo_nao_autentica) ... ok
+test_admin_cadastra_exercicio_geral (exercises.tests.ExercicioTests.test_admin_cadastra_exercicio_geral) ... ok
+test_admin_nao_visualiza_exercicio_pessoal (exercises.tests.ExercicioTests.test_admin_nao_visualiza_exercicio_pessoal) ... ok
+test_exercicio_geral_sem_proprietario (exercises.tests.ExercicioTests.test_exercicio_geral_sem_proprietario) ... ok
+test_exercicio_pessoal_com_proprietario (exercises.tests.ExercicioTests.test_exercicio_pessoal_com_proprietario) ... ok
+test_exercicio_pessoal_sem_proprietario (exercises.tests.ExercicioTests.test_exercicio_pessoal_sem_proprietario) ... ok
+test_exercicio_wger_sem_identificador (exercises.tests.ExercicioTests.test_exercicio_wger_sem_identificador) ... ok
+test_crud (exercises.tests.ExercicioWebTests.test_crud) ... ok
+test_isolamento (exercises.tests.ExercicioWebTests.test_isolamento) ... ok
+test_acesso_de_terceiro (workouts.tests.FluxoTreinoTests.test_acesso_de_terceiro) ... ok
+test_fluxo_web (workouts.tests.FluxoTreinoTests.test_fluxo_web) ... ok
+test_preserva_historico (workouts.tests.FluxoTreinoTests.test_preserva_historico) ... ok
+test_rollback_resumo (workouts.tests.FluxoTreinoTests.test_rollback_resumo) ... ok
+test_serie_invalida (workouts.tests.FluxoTreinoTests.test_serie_invalida) ... ok
+test_sessao_concluida_nao_altera (workouts.tests.FluxoTreinoTests.test_sessao_concluida_nao_altera) ... ok
+test_com_cache (integrations.tests.CatalogoTests.test_com_cache) ... ok
+test_importacao (integrations.tests.CatalogoTests.test_importacao) ... ok
+test_sem_cache (integrations.tests.CatalogoTests.test_sem_cache) ... ok
+test_admin_e_nao_autenticado (api.tests.ApiTests.test_admin_e_nao_autenticado) ... ok
+test_csrf (api.tests.ApiTests.test_csrf) ... ok
+test_fluxo (api.tests.ApiTests.test_fluxo) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 11.682s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
