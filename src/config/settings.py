@@ -233,3 +233,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "accounts.Usuario"
 REST_FRAMEWORK["EXCEPTION_HANDLER"] = "api.views.erros"
+
+# Recursos estáticos utilizados apenas na própria origem.
+WHITENOISE_ALLOW_ALL_ORIGINS = False

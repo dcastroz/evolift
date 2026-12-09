@@ -50,3 +50,13 @@ Os relatórios brutos HTML/JSON e respectivos arquivos de contexto devem permane
 ## Limitações e próximos passos
 
 Confirmar a reexecução local dos testes automatizados, Bandit e pip-audit após as alterações e preservar seus relatórios. Verificar manualmente login, logout, Swagger, administração e telas autenticadas. O ZAP Baseline foi executado sem autenticação configurada: a cobertura se concentra nas páginas públicas e não equivale a uma auditoria completa ou à comprovação de ausência de vulnerabilidades. Confirmar HTTPS, cookies Secure, cabeçalhos e o alerta residual no ambiente de produção antes de encerrar a avaliação.
+
+## Primeira análise em produção — 09/12/2026
+
+Alvo: https://evolift-cvmo.onrender.com. O ZAP 2.17.1 gerou o relatório às 20:12:37 (horário informado pelo scanner). A análise passiva identificou dez endpoints, todos por GET, com zero alertas altos, um médio, zero baixos e três informativos. O alerta local de exposição da versão do servidor não reapareceu nesse escopo.
+
+O alerta 10098 (Cross-Domain Misconfiguration) foi identificado em três recursos públicos estáticos (CSS, SVG e JavaScript), com o cabeçalho `Access-Control-Allow-Origin: *`. Não houve evidência de leitura de dados privados por terceiros. A configuração padrão do WhiteNoise permite essa origem ampla; como os recursos do Evolift são consumidos na própria origem, foi preparada a alteração `WHITENOISE_ALLOW_ALL_ORIGINS = False` em `src/config/settings.py`. Referência: https://whitenoise.readthedocs.io/en/stable/django.html#whitenoise-allow-all-origins.
+
+Os alertas informativos dizem respeito a cache de recursos estáticos públicos, respostas não armazenáveis e identificação de cookie CSRF. O cache dos recursos estáticos versionados é esperado. A proteção no-store das respostas dinâmicas deve ser preservada.
+
+**Validação pendente:** publicar a alteração, verificar os cabeçalhos dos recursos estáticos e reexecutar o ZAP Baseline. Registrar os resultados efetivamente obtidos, sem presumir que o alerta desapareceu. Confirmar também o redirecionamento HTTP para HTTPS e a configuração de cookies em produção. A análise passiva não autenticada, sem submissão de formulários, não cobre integralmente as rotas protegidas.
