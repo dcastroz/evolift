@@ -2,6 +2,7 @@ services:
   - type: web
     name: evolift
     runtime: python
+    plan: free
     buildCommand: bash scripts/build.sh
     startCommand: python src/manage.py migrate --noinput && python src/manage.py popular_demo && gunicorn --chdir src config.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
@@ -20,5 +21,6 @@ services:
     healthCheckPath: /health/
 databases:
   - name: evolift-db
+    plan: free
     databaseName: evolift
     user: evolift

@@ -49,7 +49,7 @@ O **Evolift** é uma aplicação web para organização de treinos de musculaç�
 
 Protótipo original: ![Dashboard planejado](docs/prototipos/Dashboard.png)
 
-Aplicação local: `http://127.0.0.1:8000/`. A URL pública ainda deve ser definida após o deploy. A integração com wger precisa de verificação real em ambiente com acesso à Internet.
+Aplicação local: `http://127.0.0.1:8000/`. A URL pública ainda deve ser definida após o deploy. A integração com wger foi validada no ambiente local em 09/12/2026, com 919 exercícios externos importados. A integração em produção ainda precisa ser validada.
 
 ## 4. Tecnologias utilizadas
 
@@ -108,10 +108,10 @@ API: `/api/v1/docs/`, schema `/api/v1/schema/`. O [guia de uso da API](docs/api/
 ## 10. Testes
 
 ```powershell
-python src/manage.py test accounts exercises workouts integrations api reports --verbosity 2
+python src/manage.py test accounts exercises workouts integrations api reports config --verbosity 2
 ```
 
-Consulte [evidências de testes](docs/testes/README.md) e [procedimento de segurança](docs/seguranca/README.md). A execução de SAST e DAST deve ser registrada com resultados reais, interpretação e nova verificação.
+Consulte [evidências de testes](docs/testes/README.md) e [procedimento de segurança](docs/seguranca/README.md). Na primeira validação local, 32 testes foram aprovados. Após as correções de segurança, o ZAP não registrou alertas altos ou médios e manteve um alerta baixo relacionado ao cabeçalho do servidor de desenvolvimento. Consulte o [relatório de segurança](docs/seguranca/relatorio.md) para resultados, tratamento e limitações.
 
 ## 11. Uso de inteligência artificial
 
@@ -126,7 +126,7 @@ O grupo considera a política de uso de IA informada na disciplina, representada
 - **Finalidades:** apoio na organização e revisão textual da documentação, esclarecimento de dúvidas técnicas, elaboração e ajustes de modelos e diagramas, além da preparação dos protótipos visuais.
 - **Responsabilidade dos integrantes:** conferir, adaptar e validar o conteúdo entregue, decidir o escopo do projeto e manter os arquivos coerentes com as orientações da disciplina.
 
-O uso foi direcionado à preparação da Fase 1. A documentação não representa uma aplicação desenvolvida ou testada.
+Esta declaração registra o uso de ferramentas na preparação da Fase 1.
 
 ---
 
@@ -143,7 +143,7 @@ A branch `main` preserva a entrega inicial até revisão. A implementação segu
 
 ## 14. Limitações e próximos passos
 
-A publicação, a verificação real da wger, os relatórios SAST/DAST e a apresentação final dependem da execução e validação pela equipe. Não há URL de produção nem resultados de scanners confirmados neste pacote.
+A publicação e a validação em produção permanecem pendentes. O DAST local teve cobertura predominantemente pública; a avaliação autenticada e a verificação do alerta residual no servidor de produção ainda são necessárias. Os resultados locais estão descritos no relatório de segurança. A URL de produção será registrada após o deploy.
 
 ## 15. Licença, referências e contato
 

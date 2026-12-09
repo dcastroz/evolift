@@ -1,0 +1,5 @@
+﻿Data: 2026-12-09T16:53:08.2270125-03:00
+Commit: 0628d8ff61b6473b9a683b1f15628d24b602ba9e
+Alvo autorizado: http://host.docker.internal:8000
+Modo: ZAP Baseline, anÃ¡lise passiva e spider, sem ataque ativo.
+ZAP exit: 2

@@ -1,0 +1,9 @@
+﻿Data: 2026-12-09T16:34:37.3559036-03:00
+Commit: 1fb7137be7f8cdb187d75d269809493cf9d4c45a
+Branch: desenvolvimento-fase-2
+Status Git:
+Ferramentas:
+python.exe -m bandit 1.9.4
+  python version = 3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]
+pip-audit 2.10.1
+Bandit exit: 0; pip-audit exit: 0

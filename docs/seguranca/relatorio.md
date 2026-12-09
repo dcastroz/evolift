@@ -32,11 +32,21 @@ O primeiro DAST atingiu páginas de erro do Django (HTTP 400) devido à configur
 
 | Gravidade | Segunda execução (antes das correções) | Depois das correções |
 |---|---:|---|
-| Alta | 0 | Pendente de reexecução |
-| Média | 1 | Pendente de reexecução |
-| Baixa | 6 | Pendente de reexecução |
-| Informativa | 5 | Pendente de reexecução |
+| Alta | 0 | 0 |
+| Média | 1 | 0 |
+| Baixa | 6 | 1 |
+| Informativa | 5 | 5 |
+
+## Reexecução após as correções — 09/12/2026
+
+O terceiro relatório do ZAP 2.17.1, gerado às 19:53:36 (horário informado pelo scanner), identificou 11 endpoints, com 76% de respostas 2xx, 7% 3xx e 15% 4xx. Os alertas médios e baixos passaram de sete para um, uma redução de 85,7% nas categorias de alertas observadas.
+
+Não reapareceram os alertas de CSP, HttpOnly do cookie CSRF, COEP, CORP, Permissions-Policy e X-Content-Type-Options no escopo examinado. O alerta 10036 permanece: o cabeçalho Server do servidor local informa WSGIServer/0.2 CPython/3.14.4. A exposição deverá ser reavaliada no serviço de produção, com Gunicorn e HTTPS.
+
+Os cinco alertas informativos correspondem à identificação de autenticação e sessão, conteúdo não armazenável em cache, cache de três arquivos estáticos públicos e atributos HTML controláveis pelo usuário. O último requer revisão do escape de entradas, mas não demonstra XSS explorável. A política no-store é adequada para respostas privadas; o cache de CSS, JavaScript e logotipo públicos não implica exposição de dados pessoais.
+
+Os relatórios brutos HTML/JSON e respectivos arquivos de contexto devem permanecer em `dast/` e `sast/`, permitindo rastrear as execuções.
 
 ## Limitações e próximos passos
 
-Reexecutar testes automatizados, Bandit, pip-audit e ZAP após o commit das alterações; anexar os relatórios originais e os novos. Verificar manualmente login, logout, Swagger, administração e telas autenticadas em navegador. Confirmar HTTPS, cookies Secure e cabeçalhos no ambiente de produção. A análise passiva não confirma ausência de vulnerabilidades e a cobertura autenticada permanece pendente.
+Confirmar a reexecução local dos testes automatizados, Bandit e pip-audit após as alterações e preservar seus relatórios. Verificar manualmente login, logout, Swagger, administração e telas autenticadas. O ZAP Baseline foi executado sem autenticação configurada: a cobertura se concentra nas páginas públicas e não equivale a uma auditoria completa ou à comprovação de ausência de vulnerabilidades. Confirmar HTTPS, cookies Secure, cabeçalhos e o alerta residual no ambiente de produção antes de encerrar a avaliação.

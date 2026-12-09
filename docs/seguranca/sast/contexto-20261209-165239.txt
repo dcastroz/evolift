@@ -1,0 +1,19 @@
+﻿Data: 2026-12-09T16:52:39.1034655-03:00
+Commit: 0628d8ff61b6473b9a683b1f15628d24b602ba9e
+Branch: desenvolvimento-fase-2
+Status Git:
+?? docs/seguranca/dast/contexto-20261209-164406.txt
+?? docs/seguranca/dast/contexto-20261209-164722.txt
+?? docs/seguranca/dast/zap-20261209-164406.html
+?? docs/seguranca/dast/zap-20261209-164406.json
+?? docs/seguranca/dast/zap-20261209-164722.html
+?? docs/seguranca/dast/zap-20261209-164722.json
+?? docs/seguranca/dast/zap.yaml
+?? docs/seguranca/sast/bandit-20261209-163437.json
+?? docs/seguranca/sast/contexto-20261209-163437.txt
+?? docs/seguranca/sast/pip-audit-20261209-163437.json
+Ferramentas:
+python.exe -m bandit 1.9.4
+  python version = 3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]
+pip-audit 2.10.1
+Bandit exit: 1; pip-audit exit: 0
