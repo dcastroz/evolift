@@ -1,6 +1,6 @@
 # Evolift
 
-[![Status](https://img.shields.io/badge/status-[em_desenvolvimento]-yellow)]()
+[![Status](https://img.shields.io/badge/status-publicado-brightgreen)](https://evolift-cvmo.onrender.com)
 [![Versão](https://img.shields.io/badge/versão-[0.2.0]-blue)]()
 [![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
 
@@ -9,7 +9,7 @@
 **Disciplina:** Desenvolvimento Web  
 **Turma / Semestre:** 2026.2  
 **Professor:** Felippe Pires Ferreira  
-**Status do projeto:** Fase 2 — implementação local; publicação e segurança em validação
+**Status do projeto:** Fase 2 — aplicação publicada em HTTPS
 
 ---
 
@@ -49,7 +49,12 @@ O **Evolift** é uma aplicação web para organização de treinos de musculaç�
 
 Protótipo original: ![Dashboard planejado](docs/prototipos/Dashboard.png)
 
-Aplicação local: `http://127.0.0.1:8000/`. A URL pública ainda deve ser definida após o deploy. A integração com wger foi validada no ambiente local em 09/12/2026, com 919 exercícios externos importados. A integração em produção ainda precisa ser validada.
+- **Aplicação:** https://evolift-cvmo.onrender.com/
+- **Swagger:** https://evolift-cvmo.onrender.com/api/v1/docs/
+- **Schema OpenAPI:** https://evolift-cvmo.onrender.com/api/v1/schema/
+- **Execução local:** http://127.0.0.1:8000/
+
+A aplicação foi publicada no Render com PostgreSQL e HTTPS. Em 09/12/2026, foram validados o cadastro, o dashboard e a sincronização do catálogo wger em produção: 919 exercícios externos e 6 gerais, totalizando 925 registros naquele momento. O cadastro de uma conta permite acessar as funcionalidades privadas; não são disponibilizadas credenciais no repositório.
 
 ## 4. Tecnologias utilizadas
 
@@ -111,7 +116,21 @@ API: `/api/v1/docs/`, schema `/api/v1/schema/`. O [guia de uso da API](docs/api/
 python src/manage.py test accounts exercises workouts integrations api reports config --verbosity 2
 ```
 
-Consulte [evidências de testes](docs/testes/README.md) e [procedimento de segurança](docs/seguranca/README.md). Na primeira validação local, 32 testes foram aprovados. Após as correções de segurança, o ZAP não registrou alertas altos ou médios e manteve um alerta baixo relacionado ao cabeçalho do servidor de desenvolvimento. Consulte o [relatório de segurança](docs/seguranca/relatorio.md) para resultados, tratamento e limitações.
+Em 10/12/2026, no commit `9968638`, os 36 testes automatizados foram aprovados em 22,558 segundos; o `manage.py check` não apontou problemas. O resultado está em [resultado-final.txt](docs/testes/resultado-final.txt). A suíte usa banco temporário; a integração real com wger foi validada separadamente.
+
+### Segurança
+
+| Verificação | Resultado observado |
+|---|---|
+| Bandit inicial | 0 alertas em 2.156 linhas |
+| Bandit final (10/12/2026) | 2.242 linhas; 0 altos, 0 médios e 1 baixo (B106 em teste automatizado; senha fictícia, sem credencial de produção) |
+| pip-audit final (10/12/2026) | Nenhuma vulnerabilidade conhecida identificada |
+| ZAP local, antes das correções | 1 médio e 6 baixos |
+| ZAP local, após as correções | 1 baixo |
+| ZAP em produção, antes do ajuste CORS | 1 médio |
+| ZAP em produção, após o ajuste CORS | 0 altos, 0 médios, 0 baixos e 3 informativos |
+
+Consulte o [roteiro de testes](docs/testes/README.md), o [relatório de segurança](docs/seguranca/relatorio.md), os [relatórios SAST](docs/seguranca/sast/) e os [relatórios DAST](docs/seguranca/dast/). A análise final do ZAP foi passiva e não autenticada, com dez endpoints e requisições GET. Os resultados não representam garantia de ausência de vulnerabilidades. O HTTPS respondeu com HTTP 200 em 10/12/2026, com HSTS, CSP e cookie CSRF Secure/HttpOnly; o redirecionamento de HTTP ainda deve ser confirmado.
 
 ## 11. Uso de inteligência artificial
 
@@ -132,18 +151,18 @@ Esta declaração registra o uso de ferramentas na preparação da Fase 1.
 
 ## 12. Contribuição e fluxo de trabalho
 
-A branch `main` preserva a entrega inicial até revisão. A implementação segue na branch `desenvolvimento-fase-2`; cada integrante deve registrar seus próprios commits e revisar antes do merge.
+A implementação da Fase 2 foi desenvolvida na branch `desenvolvimento-fase-2`. O histórico de commits permite acompanhar a evolução do código, os ajustes de segurança e a documentação. A integração à `main` e o versionamento de entrega são realizados após revisão do grupo.
 
 ## 13. Histórico de versões
 
 | Versão | Descrição |
 |---|---|
 | 0.1.0 | Documentação e protótipos da Fase 1 |
-| 0.2.0 | Implementação dos fluxos principais, API e testes locais |
+| 0.2.0 | Implementação dos fluxos principais, API, publicação HTTPS e correções de segurança |
 
 ## 14. Limitações e próximos passos
 
-A publicação e a validação em produção permanecem pendentes. O DAST local teve cobertura predominantemente pública; a avaliação autenticada e a verificação do alerta residual no servidor de produção ainda são necessárias. Os resultados locais estão descritos no relatório de segurança. A URL de produção será registrada após o deploy.
+A hospedagem gratuita pode apresentar inicialização lenta após períodos de inatividade e o banco gratuito possui prazo de disponibilidade. Os resultados finais do ZAP registraram respostas lentas no escopo analisado; não foi realizado teste de carga. A análise DAST não autenticada tem cobertura limitada e não substitui a avaliação das rotas protegidas. A validação manual completa em produção deve ser registrada pelo grupo conforme o roteiro de testes. Não foram atribuídas contribuições individuais sem evidência.
 
 ## 15. Licença, referências e contato
 

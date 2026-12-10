@@ -2,7 +2,7 @@
 
 ## Escopo e metodologia
 
-Código Python e dependências do Evolift; instância local do grupo. Bandit e pip-audit para análise estática e de dependências; OWASP ZAP Baseline para análise passiva e exploração das páginas públicas. Serviços externos não fazem parte do alvo. O baseline não equivale a uma análise autenticada ou a um teste de invasão completo.
+Código Python e dependências do Evolift; instância local e serviço de produção do grupo. Bandit e pip-audit para análise estática e de dependências; OWASP ZAP Baseline para análise passiva e exploração das páginas públicas. Serviços externos não fazem parte do alvo. O baseline não equivale a uma análise autenticada ou a um teste de invasão completo.
 
 ## Evidências iniciais — 09/12/2026
 
@@ -47,10 +47,6 @@ Os cinco alertas informativos correspondem à identificação de autenticação 
 
 Os relatórios brutos HTML/JSON e respectivos arquivos de contexto devem permanecer em `dast/` e `sast/`, permitindo rastrear as execuções.
 
-## Limitações e próximos passos
-
-Confirmar a reexecução local dos testes automatizados, Bandit e pip-audit após as alterações e preservar seus relatórios. Verificar manualmente login, logout, Swagger, administração e telas autenticadas. O ZAP Baseline foi executado sem autenticação configurada: a cobertura se concentra nas páginas públicas e não equivale a uma auditoria completa ou à comprovação de ausência de vulnerabilidades. Confirmar HTTPS, cookies Secure, cabeçalhos e o alerta residual no ambiente de produção antes de encerrar a avaliação.
-
 ## Primeira análise em produção — 09/12/2026
 
 Alvo: https://evolift-cvmo.onrender.com. O ZAP 2.17.1 gerou o relatório às 20:12:37 (horário informado pelo scanner). A análise passiva identificou dez endpoints, todos por GET, com zero alertas altos, um médio, zero baixos e três informativos. O alerta local de exposição da versão do servidor não reapareceu nesse escopo.
@@ -59,4 +55,35 @@ O alerta 10098 (Cross-Domain Misconfiguration) foi identificado em três recurso
 
 Os alertas informativos dizem respeito a cache de recursos estáticos públicos, respostas não armazenáveis e identificação de cookie CSRF. O cache dos recursos estáticos versionados é esperado. A proteção no-store das respostas dinâmicas deve ser preservada.
 
-**Validação pendente:** publicar a alteração, verificar os cabeçalhos dos recursos estáticos e reexecutar o ZAP Baseline. Registrar os resultados efetivamente obtidos, sem presumir que o alerta desapareceu. Confirmar também o redirecionamento HTTP para HTTPS e a configuração de cookies em produção. A análise passiva não autenticada, sem submissão de formulários, não cobre integralmente as rotas protegidas.
+## Reexecução em produção após a correção CORS — 09/12/2026
+
+O relatório final do ZAP 2.17.1 foi gerado às 20:20:20 (horário informado pelo scanner), no alvo `https://evolift-cvmo.onrender.com`. Foram identificados dez endpoints, todos por GET. O alerta 10098 deixou de aparecer após a alteração `WHITENOISE_ALLOW_ALL_ORIGINS = False`. Também não reapareceu o alerta de versão do servidor.
+
+| Execução | Alto | Médio | Baixo | Informativo |
+|---|---:|---:|---:|---:|
+| Local antes das correções (19:47:50) | 0 | 1 | 6 | 5 |
+| Local após as correções (19:53:36) | 0 | 0 | 1 | 5 |
+| Produção antes do ajuste CORS (20:12:37) | 0 | 1 | 0 | 3 |
+| Produção após o ajuste CORS (20:20:20) | 0 | 0 | 0 | 3 |
+
+Evidências de produção: [relatório anterior](dast/producao-20261209-171211.html) e [relatório final](dast/producao-final-20261209-171957.html), com os respectivos JSONs na mesma pasta. Os nomes dos arquivos usam o horário do computador; os horários acima são os informados no conteúdo dos relatórios.
+
+Os três alertas informativos finais são: conteúdo dinâmico não armazenável (`no-store`), identificação do cookie CSRF e cache de CSS, SVG e JavaScript públicos. Não indicam, por si só, uma vulnerabilidade explorável. O cache de arquivos estáticos versionados é esperado; manter a restrição de cache para dados privados. A análise final registrou 53% de respostas 2xx, 30% 3xx e 15% 4xx (percentuais arredondados pelo scanner), além de respostas classificadas como lentas em todo o escopo. Não se trata de teste de desempenho.
+
+## Testes e análise estática final — 10/12/2026
+
+Commit `9968638`, branch `desenvolvimento-fase-2`. A verificação do Django não apontou problemas. Os 36 testes foram aprovados em 22,558 segundos, incluindo cabeçalhos de segurança, privacidade do dashboard, escape de formulário e nonce do Swagger. O pip-audit informou `No known vulnerabilities found`.
+
+O Bandit gerou [bandit-20261210-142252.json](sast/bandit-20261210-142252.json). A conferência das métricas do JSON registrou 2.242 linhas analisadas, zero alertas altos, zero médios e um baixo, de confiança média; zero supressões `nosec` e zero testes ignorados.
+
+O apontamento B106 (possível senha fixa) refere-se à linha 29 de `src/config/test_security.py`, no teste `test_dashboard_private`. No código preparado para esse teste, a senha fictícia é usada para criar uma conta em banco temporário do Django; a autenticação do teste é feita com `force_login`. Não é uma credencial de produção. O achado permanece registrado no relatório bruto e é aceito neste contexto de teste, sem suprimir a regra do scanner. Não houve alteração do código por esse apontamento. Preservar também o relatório do pip-audit e o arquivo de contexto da execução. A evidência de testes está em [resultado-final.txt](../testes/resultado-final.txt).
+
+## Conferência de HTTPS e cabeçalhos — 10/12/2026
+
+A requisição HEAD a `https://evolift-cvmo.onrender.com/login/` retornou HTTP 200. Foram observados HSTS (`max-age=31536000; includeSubDomains`), CSP restritiva, X-Frame-Options DENY, X-Content-Type-Options nosniff, Permissions-Policy, Referrer-Policy, COEP, COOP e CORP. O cookie CSRF apresentou Secure, HttpOnly e SameSite=Lax, e a página retornou Cache-Control com no-store e private. O cabeçalho de origem do Render identificou Gunicorn, sem número de versão nesse cabeçalho. Não se reproduzem valores de cookies ou identificadores de requisição nesta documentação.
+
+O redirecionamento de HTTP para HTTPS ainda não foi demonstrado na saída recebida.
+
+## Limitações da avaliação
+
+O ZAP Baseline foi utilizado em modo passivo e sem autenticação configurada. Em produção, a submissão de formulários foi desativada. As rotas protegidas e operações de escrita não foram integralmente examinadas; os testes automatizados complementam a avaliação, mas não substituem um DAST autenticado. A ausência de alertas altos, médios e baixos no escopo final não garante ausência de vulnerabilidades. Os cabeçalhos HTTPS foram conferidos; falta confirmar o redirecionamento HTTP e o fluxo manual autenticado. Os resultados não devem ser interpretados como certificação de segurança.

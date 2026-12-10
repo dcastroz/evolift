@@ -1,0 +1,14 @@
+﻿Data: 2026-12-10T14:22:52.8599340-03:00
+Commit: 9968638467555d580348e736ed8f7b150f5a7716
+Branch: desenvolvimento-fase-2
+Status Git:
+?? docs/seguranca/dast/producao-20261209-171211.html
+?? docs/seguranca/dast/producao-20261209-171211.json
+?? docs/seguranca/dast/producao-final-20261209-171957.html
+?? docs/seguranca/dast/producao-final-20261209-171957.json
+?? docs/testes/resultado-final.txt
+Ferramentas:
+python.exe -m bandit 1.9.4
+  python version = 3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]
+pip-audit 2.10.1
+Bandit exit: 1; pip-audit exit: 0

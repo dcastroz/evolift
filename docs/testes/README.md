@@ -5,7 +5,7 @@ Executar na raiz, com ambiente virtual ativo e `.env` configurado:
 ```powershell
 python src/manage.py check
 python src/manage.py makemigrations --check --dry-run
-python src/manage.py test accounts exercises workouts integrations api reports --verbosity 2
+python src/manage.py test accounts exercises workouts integrations api reports config --verbosity 2
 python src/manage.py spectacular --file docs/api/openapi.yaml --validate
 ```
 
@@ -29,4 +29,12 @@ A suíte usa o banco temporário do Django. A integração wger é verificada po
 | REST | Abrir Swagger e testar com sessão/CSRF | JSON, status HTTP e paginação coerentes |
 | Responsividade | Redimensionar navegador para celular | Menus e formulários acessíveis |
 
-A execução em navegador automatizado não pôde ser concluída no ambiente de validação (bloqueio de navegação local do Chromium). Por isso não há capturas de tela geradas como evidência. O grupo deve registrar capturas reais de seu ambiente após executar o roteiro.
+## Resultado final — 10/12/2026
+
+- Commit: `9968638`.
+- Django: verificação sem problemas.
+- 36 testes executados, 36 aprovados, em 22,558 segundos.
+- Evidência: [resultado-final.txt](resultado-final.txt), gerada no ambiente Windows do grupo.
+- A integração real com wger foi validada separadamente em produção em 09/12/2026, com 919 exercícios externos importados.
+
+O cadastro, o dashboard e o catálogo foram conferidos no serviço publicado. Os demais casos manuais devem ser registrados após execução efetiva, incluindo sessão completa, evolução, CSV, impressão e Swagger. Não substituir evidências manuais por resultados de testes automatizados.

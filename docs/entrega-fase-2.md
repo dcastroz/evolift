@@ -3,12 +3,15 @@
 - [x] Código Django, migrations, dependências e estrutura de templates.
 - [x] Cadastro, busca, relatório exportável, API REST e implementação do adaptador wger.
 - [x] Testes locais automatizados e schema OpenAPI validados.
-- [ ] Instalar dependências de produção no ambiente do grupo e repetir os testes.
+- [x] Instalar dependências no ambiente do grupo e repetir os testes: 36/36 aprovados em 10/12/2026.
 - [ ] Testar o fluxo completo no navegador e obter evidências.
-- [ ] Sincronizar catálogo real da wger e conferir licenças/autores.
-- [ ] Publicar aplicação em HTTPS e configurar PostgreSQL.
-- [ ] Executar Bandit, pip-audit e OWASP ZAP; interpretar resultados, corrigir e repetir.
-- [ ] Registrar URL pública, documentação da API e relatórios reais no README.
+- [x] Sincronizar catálogo real da wger: 919 exercícios em produção; créditos exibidos.
+- [x] Publicar aplicação em HTTPS e configurar PostgreSQL: https://evolift-cvmo.onrender.com/.
+- [x] Executar Bandit, pip-audit e OWASP ZAP; corrigir os alertas DAST e repetir.
+- [x] Conferir as métricas do Bandit definitivo: 0 altos, 0 médios, 1 baixo (B106 em teste automatizado, contextualizado no relatório).
+- [x] Registrar URL pública, documentação da API e resultados no README.
+- [x] Conferir cabeçalhos HTTPS em produção: HTTP 200 e proteções presentes.
+- [ ] Confirmar redirecionamento de HTTP para HTTPS e revisar arquivos brutos antes de versionar.
 - [ ] Revisar contribuições de cada integrante e integrar a branch de trabalho.
 - [ ] Criar tag de entrega e ensaiar demonstração.
 
