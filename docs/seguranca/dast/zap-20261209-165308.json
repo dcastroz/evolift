@@ -188,7 +188,7 @@
 							"param": "email",
 							"attack": "",
 							"evidence": "password1",
-							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password1\nreferer=http://host.docker.internal:8000/cadastro/\ncsrfToken=csrfmiddlewaretoken"
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password1\nreferer=http://host.docker.internal:8000/cadastro/\ncsrfToken=[REDACTED]"
 						},
 						{
 							"id": "6",
@@ -198,7 +198,7 @@
 							"param": "username",
 							"attack": "",
 							"evidence": "password",
-							"otherinfo": "userParam=username\nuserValue=foo-bar@example.com\npasswordParam=password\nreferer=http://host.docker.internal:8000/login/\ncsrfToken=csrfmiddlewaretoken"
+							"otherinfo": "userParam=username\nuserValue=foo-bar@example.com\npasswordParam=password\nreferer=http://host.docker.internal:8000/login/\ncsrfToken=[REDACTED]"
 						},
 						{
 							"id": "10",
@@ -208,13 +208,13 @@
 							"param": "username",
 							"attack": "",
 							"evidence": "password",
-							"otherinfo": "userParam=username\nuserValue=foo-bar@example.com\npasswordParam=password\nreferer=http://host.docker.internal:8000/login/?next=/\ncsrfToken=csrfmiddlewaretoken"
+							"otherinfo": "userParam=username\nuserValue=foo-bar@example.com\npasswordParam=password\nreferer=http://host.docker.internal:8000/login/?next=/\ncsrfToken=[REDACTED]"
 						}
 					],
 					"count": "3",
 					"systemic": false,
 					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
-					"otherinfo": "<p>userParam=email</p><p>userValue=zaproxy@example.com</p><p>passwordParam=password1</p><p>referer=http://host.docker.internal:8000/cadastro/</p><p>csrfToken=csrfmiddlewaretoken</p>",
+					"otherinfo": "<p>userParam=email</p><p>userValue=zaproxy@example.com</p><p>passwordParam=password1</p><p>referer=http://host.docker.internal:8000/cadastro/</p><p>csrfToken=[REDACTED]</p>",
 					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
 					"cweid": "-1",
 					"wascid": "-1",
