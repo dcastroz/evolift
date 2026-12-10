@@ -1,0 +1,49 @@
+ {% extends 'base.html' %} {% block title %}Criar conta | Evolift{% endblock %} {% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">EVOLIFT</div>
+
+        <h1>Crie sua conta</h1>
+
+        <p class="muted">
+            Comece a registrar sua evolução.
+        </p>
+
+        <form method="post" class="auth-form">
+
+            {% csrf_token %} {{ form.non_field_errors }} {% for field in form %}
+
+            <div class="form-group">
+
+                {{ field.label_tag }} {{ field }} {{ field.errors }} {% if field.help_text %}
+                <div class="help-text">
+                    {{ field.help_text }}
+                </div>
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="button-primary">
+                Criar conta
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Já possui uma conta?
+
+            <a href="{% url 'login' %}">
+                Entrar
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

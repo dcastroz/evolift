@@ -1,0 +1,20 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Evolift{% endblock %}</title><link rel="icon" href="{% static 'img/logo.svg' %}"><link rel="stylesheet" href="{% static 'css/style.css' %}"></head>
+<body class="{% if user.is_authenticated %}signed-in{% else %}guest{% endif %}">
+{% if user.is_authenticated %}
+<aside class="sidebar"><a class="brand" href="{% url 'dashboard' %}"><img src="{% static 'img/logo.svg' %}" alt="">EVO<span>LIFT</span></a><p class="nav-label">MENU PRINCIPAL</p><nav aria-label="Menu principal">
+{% with route=request.resolver_match.url_name %}
+<a class="{% if route == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>▦</span> Dashboard</a>
+<a class="{% if 'treino' in route or 'sessao' in route %}active{% endif %}" href="{% url 'treinos' %}"><span>▤</span> Meus Treinos</a>
+<a class="{% if 'exercicio' in route %}active{% endif %}" href="{% url 'exercicios' %}"><span>◈</span> Exercícios</a>
+<a class="{% if route == 'historico' %}active{% endif %}" href="{% url 'historico' %}"><span>◷</span> Histórico</a>
+<a class="{% if route == 'evolucao' %}active{% endif %}" href="{% url 'evolucao' %}"><span>↗</span> Evolução</a>
+<a class="{% if route == 'relatorios' %}active{% endif %}" href="{% url 'relatorios' %}"><span>▧</span> Relatórios</a>
+{% endwith %}
+{% if user.perfil == 'administrador' %}<a href="{% url 'admin:index' %}"><span>⚙</span> Administração</a>{% endif %}
+<a href="{% url 'swagger' %}"><span>⌘</span> API</a>
+</nav><div class="sidebar-bottom"><div class="profile"><span class="avatar">{{ user.nome|slice:':1'|upper }}</span><div><strong>{{ user.nome }}</strong><small>{{ user.get_perfil_display }}</small></div></div><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="button-secondary" type="submit">Sair da conta</button></form></div></aside>
+{% endif %}
+<div class="workspace"><header class="topbar"><span>EVOLIFT / {% block breadcrumb %}Área de treino{% endblock %}</span><span>{% now "d/m/Y" %}</span></header>
+{% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main></div><script src="{% static 'js/app.js' %}" defer></script></body></html>
