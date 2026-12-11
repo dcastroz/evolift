@@ -1,8 +1,8 @@
 # Evolift
 
 [![Status](https://img.shields.io/badge/status-publicado-brightgreen)](https://evolift-cvmo.onrender.com)
-[![Versão](https://img.shields.io/badge/versão-[0.2.0]-blue)]()
-[![Licença](https://img.shields.io/badge/licença-[acadêmica]-lightgrey)]()
+![Versão](https://img.shields.io/badge/vers%C3%A3o-2.0.1-blue)
+![Projeto](https://img.shields.io/badge/projeto-acad%C3%AAmico-lightgrey)
 
 **Instituição:** CEUB  
 **Curso:** Ciência da Computação  
@@ -35,12 +35,16 @@
 
 ## 1. Descrição do projeto
 
-O **Evolift** é uma aplicação web para organização de treinos de musculação. Permite criar fichas, registrar séries, repetições e cargas e consultar a evolução dos resultados. Cada conta possui seus próprios registros; o administrador gerencia contas e o catálogo geral, sem acesso automático aos históricos pessoais.
+O **Evolift** é uma aplicação web para organização e acompanhamento de treinos de musculação, destinada a praticantes que desejam registrar suas atividades e acompanhar sua evolução de maneira centralizada.
+
+O projeto busca facilitar a organização das fichas e a consulta ao histórico de desempenho, oferecendo uma alternativa aos registros dispersos em planilhas e anotações.
+
+Permite criar fichas, registrar séries, repetições e cargas e consultar a evolução dos resultados. Cada conta possui seus próprios registros; o administrador gerencia contas e o catálogo geral, sem acesso automático aos históricos pessoais.
 
 ## 2. Funcionalidades
 
 - Cadastro e login por e-mail; gerenciamento administrativo de contas.
-- CRUD e busca de exercícios pessoais, catálogo geral e catálogo externo wger.
+- CRUD de exercícios pessoais, busca de exercícios e consulta aos catálogos geral e externo (wger).
 - Criação de fichas, inclusão e remoção de exercícios, registro e conclusão de sessões.
 - Histórico, evolução de cargas, relatório por período e exportação CSV ou impressão.
 - API REST em `/api/v1/`, com sessões Django, CSRF e documentação Swagger.
@@ -54,7 +58,7 @@ Protótipo original: ![Dashboard planejado](docs/prototipos/Dashboard.png)
 - **Schema OpenAPI:** https://evolift-cvmo.onrender.com/api/v1/schema/
 - **Execução local:** http://127.0.0.1:8000/
 
-A aplicação foi publicada no Render com PostgreSQL e HTTPS. Em 09/12/2026, foram validados o cadastro, o dashboard e a sincronização do catálogo wger em produção: 919 exercícios externos e 6 gerais, totalizando 925 registros naquele momento. O cadastro de uma conta permite acessar as funcionalidades privadas; não são disponibilizadas credenciais no repositório.
+A aplicação foi publicada no Render com PostgreSQL e HTTPS. Em 09/12/2026, foram validados o cadastro, o dashboard e a sincronização do catálogo wger em produção: 919 exercícios externos e 6 gerais, totalizando 925 registros naquele momento. O cadastro de uma conta permite acessar as funcionalidades privadas; não são disponibilizadas credenciais de acesso à aplicação no README.
 
 ## 4. Tecnologias utilizadas
 
@@ -86,7 +90,8 @@ scripts/        instalação, publicação e análise de segurança
 
 ## 7. Participantes
 
-Davi Castro, Lucas Porcedda e Eduardo Moreira. Professor: Felippe Pires Ferreira. As contribuições da Fase 2 devem ser registradas pelos integrantes que realmente as executarem.
+Davi Castro, Lucas Porcedda e Eduardo Moreira.
+Professor: Felippe Pires Ferreira.
 
 ## 8. Como executar
 
@@ -130,7 +135,7 @@ Em 10/12/2026, no commit `9968638`, os 36 testes automatizados foram aprovados e
 | ZAP em produção, antes do ajuste CORS | 1 médio |
 | ZAP em produção, após o ajuste CORS | 0 altos, 0 médios, 0 baixos e 3 informativos |
 
-Consulte o [roteiro de testes](docs/testes/README.md), o [relatório de segurança](docs/seguranca/relatorio.md), os [relatórios SAST](docs/seguranca/sast/) e os [relatórios DAST](docs/seguranca/dast/). A análise final do ZAP foi passiva e não autenticada, com dez endpoints e requisições GET. Os resultados não representam garantia de ausência de vulnerabilidades. O HTTPS respondeu com HTTP 200 em 10/12/2026, com HSTS, CSP e cookie CSRF Secure/HttpOnly; o redirecionamento de HTTP ainda deve ser confirmado.
+Consulte o [roteiro de testes](docs/testes/README.md), o [relatório de segurança](docs/seguranca/relatorio.md), os [relatórios SAST](docs/seguranca/sast/) e os [relatórios DAST](docs/seguranca/dast/). A análise final do ZAP foi passiva e não autenticada, com dez endpoints e requisições GET. Os resultados não representam garantia de ausência de vulnerabilidades. O HTTPS respondeu com código HTTP 200 em 10/12/2026, com HSTS, CSP e cookie CSRF protegido pelos atributos Secure e HttpOnly. O redirecionamento de HTTP para HTTPS também foi confirmado, com código HTTP 301.
 
 ## 11. Uso de inteligência artificial
 
@@ -145,30 +150,37 @@ O grupo considera a política de uso de IA informada na disciplina, representada
 - **Finalidades:** apoio na organização e revisão textual da documentação, esclarecimento de dúvidas técnicas, elaboração e ajustes de modelos e diagramas, além da preparação dos protótipos visuais.
 - **Responsabilidade dos integrantes:** conferir, adaptar e validar o conteúdo entregue, decidir o escopo do projeto e manter os arquivos coerentes com as orientações da disciplina.
 
-Esta declaração registra o uso de ferramentas na preparação da Fase 1.
+As finalidades descritas acima incluem o uso na Fase 1. Na Fase 2, o ChatGPT também foi utilizado como apoio à implementação e revisão do código, à elaboração de testes automatizados, à configuração de publicação e segurança, à análise dos resultados e à documentação técnica. Os resultados de testes e análises apresentados neste repositório correspondem às execuções registradas nas evidências do projeto.
 
 ---
 
 ## 12. Contribuição e fluxo de trabalho
 
-A implementação da Fase 2 foi desenvolvida na branch `desenvolvimento-fase-2`. O histórico de commits permite acompanhar a evolução do código, os ajustes de segurança e a documentação. A integração à `main` e o versionamento de entrega são realizados após revisão do grupo.
+A implementação da Fase 2 foi desenvolvida na branch `desenvolvimento-fase-2`. O histórico de commits permite acompanhar a evolução do código, os ajustes de segurança e a documentação. A implementação foi integrada à branch `main`. As contribuições complementares de documentação seguem o fluxo de Pull Requests, permitindo a revisão das alterações e a preservação do histórico. As versões de entrega são identificadas por tags no repositório.
 
 ## 13. Histórico de versões
 
 | Versão | Descrição |
 |---|---|
 | 0.1.0 | Documentação e protótipos da Fase 1 |
-| 0.2.0 | Implementação dos fluxos principais, API, publicação HTTPS e correções de segurança |
+| 0.2.0 | Implementação dos fluxos principais da Fase 2 |
+| v2.0.0 | Entrega da Fase 2, API REST, publicação HTTPS, testes e correções de segurança |
+| v2.0.1 | Documentação complementar e consolidação das evidências do projeto |
 
 ## 14. Limitações e próximos passos
 
-A hospedagem gratuita pode apresentar inicialização lenta após períodos de inatividade e o banco gratuito possui prazo de disponibilidade. Os resultados finais do ZAP registraram respostas lentas no escopo analisado; não foi realizado teste de carga. A análise DAST não autenticada tem cobertura limitada e não substitui a avaliação das rotas protegidas. A validação manual completa em produção deve ser registrada pelo grupo conforme o roteiro de testes. Não foram atribuídas contribuições individuais sem evidência.
+A hospedagem gratuita pode apresentar inicialização lenta após períodos de inatividade e o banco gratuito possui prazo de disponibilidade. Não foi realizado teste de carga. A análise DAST não autenticada tem cobertura limitada e não substitui a avaliação das rotas protegidas. A validação manual completa dos fluxos em produção não está comprovada apenas pelos testes automatizados e pela análise DAST.
 
 ## 15. Licença, referências e contato
 
-Projeto acadêmico do CEUB. Licença do código ainda não definida. Os itens externos mantêm créditos próprios; o catálogo wger é consultado conforme a licença de cada exercício.
+O Evolift é um projeto acadêmico desenvolvido no curso de Ciência da Computação do CEUB, na disciplina de Desenvolvimento Web.
+
+O código-fonte de autoria do grupo não possui, até o momento, uma licença específica de distribuição. As bibliotecas e os recursos de terceiros permanecem sujeitos às suas respectivas licenças.
+
+Os exercícios importados por meio da API wger mantêm suas informações de autoria, origem e licenciamento, conforme disponibilizadas pela API.
 
 - [Django](https://docs.djangoproject.com/)
+- [Django REST Framework](https://www.django-rest-framework.org/)
 - [wger API](https://wger.readthedocs.io/en/latest/api/api.html)
 - [Template original](https://github.com/Felippe-Pires/template_projects)
 - [Publicação Django no Render](https://render.com/docs/deploy-django)
